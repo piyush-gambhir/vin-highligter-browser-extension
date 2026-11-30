@@ -83,14 +83,17 @@ function verifyEncoded(encoded, exponent = 65537) {
     .publicKey.verify(digest("sha256"), rawSignature(encoded, exponent));
 }
 
-test("effective package retains its real version and exact reviewed patch bytes", () => {
-  assert.equal(require(path.join(forgeRoot, "package.json")).version, "1.4.0");
+test("effective package is the reviewed upstream release with exact rsa.js bytes", () => {
+  assert.equal(
+    require(path.join(forgeRoot, "package.json")).version,
+    provenance.version,
+  );
   assert.equal(
     crypto
       .createHash("sha256")
       .update(fs.readFileSync(path.join(forgeRoot, "lib/rsa.js")))
       .digest("hex"),
-    provenance.patched_rsa_sha256,
+    provenance.rsa_sha256,
   );
 });
 for (const exponent of [3, 65537]) {
