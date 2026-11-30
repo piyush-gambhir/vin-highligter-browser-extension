@@ -8,7 +8,7 @@ The content script (`entrypoints/vinHighlighter.content.ts`) walks the DOM, matc
 
 ## Quickstart
 
-Use Node 26.12.1 and pnpm 12.15.0.
+Use Node 26.13.1 and pnpm 12.23.0.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -51,9 +51,10 @@ link targets, rejection of an invalid-letter VIN, popup interaction, and no page
 errors. It uses local fixtures and does not navigate to Spyne or use a personal
 browser profile. No new performance claim is made.
 
-The production dependency audit is clear. The full audit retains one existing
-development-only node-forge advisory by version despite the tested source
-backport; see `scripts/security/README.md`. No audit exception is added.
+The production dependency audit is clear. The development-only node-forge
+dependency now resolves upstream 1.4.4, which includes the DigestInfo hardening
+the former local backport provided, so the full audit is clear as well; see
+`scripts/security/README.md`. No audit exception is added.
 
 GitHub packaging requires an existing version tag and passes its name to the
 shell through an environment variable. Firefox builds and packages, but its
