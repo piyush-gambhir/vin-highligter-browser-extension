@@ -9,10 +9,12 @@ const { test } = require("node:test");
 const provenance = require("./node-forge-security-provenance.json");
 const rootRequire = createRequire(path.join(process.cwd(), "package.json"));
 let adbRequire;
+let adbEntry;
 let forgeRoot = process.env.FORGE_PATH;
 if (!forgeRoot) {
   const webExtRequire = createRequire(rootRequire.resolve("web-ext"));
-  adbRequire = createRequire(webExtRequire.resolve("@devicefarmer/adbkit"));
+  adbEntry = webExtRequire.resolve("@devicefarmer/adbkit");
+  adbRequire = createRequire(adbEntry);
   forgeRoot = path.dirname(adbRequire.resolve("node-forge/package.json"));
 }
 const forge = require(forgeRoot);
@@ -256,12 +258,12 @@ test("preserves PSS interoperability and NONE verification", () => {
   );
 });
 if (adbRequire) {
-  const Auth = require(
-    path.join(
-      path.dirname(adbRequire.resolve("@devicefarmer/adbkit/package.json")),
-      "dist/src/adb/auth.js",
-    ),
-  ).default;
+  const adbDir = path.join("@devicefarmer", "adbkit");
+  const adbRoot = adbEntry.slice(
+    0,
+    adbEntry.lastIndexOf(adbDir) + adbDir.length,
+  );
+  const Auth = require(path.join(adbRoot, "dist/src/adb/auth.js")).default;
   for (const exponent of [3, 65537])
     test(`actual ADB public-key parser and SHA1 authentication remain compatible, e=${exponent}`, async () => {
       const keys = pairs.get(exponent);
