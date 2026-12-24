@@ -8,7 +8,7 @@ The content script (`entrypoints/vinHighlighter.content.ts`) walks the DOM, matc
 
 ## Quickstart
 
-Use Node 26.15.1 and pnpm 12.25.1.
+Use Node 26.15.1 and pnpm 12.30.1.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -52,7 +52,7 @@ errors. It uses local fixtures and does not navigate to Acme or use a personal
 browser profile. No new performance claim is made.
 
 The production dependency audit is clear. The development-only node-forge
-dependency now resolves upstream 1.4.4, which includes the DigestInfo hardening
+dependency now resolves upstream 1.4.5, which includes the DigestInfo hardening
 the former local backport provided, so the full audit is clear as well; see
 `scripts/security/README.md`. No audit exception is added.
 
