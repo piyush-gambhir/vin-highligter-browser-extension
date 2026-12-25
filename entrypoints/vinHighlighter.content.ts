@@ -1,17 +1,20 @@
+// Set WXT_VIN_LINK in .env before building. Without it, VINs are highlighted but not linked.
+const vinLink: string | undefined = import.meta.env.WXT_VIN_LINK;
+
 export default defineContentScript({
   matches: ["*://*/*"],
   main() {
     const vinRegex = /\b[A-HJ-NPR-Z0-9]{17}\b/g;
 
     function highlightVIN(vin: string): HTMLElement {
-      const link = document.createElement("a");
-      link.href = `https://console.spyne.ai/vin/add?vin=${encodeURIComponent(vin)}`;
-      link.style.textDecoration = "none";
-
       const span = document.createElement("span");
       span.style.backgroundColor = "yellow";
       span.textContent = vin;
+      if (!vinLink) return span;
 
+      const link = document.createElement("a");
+      link.href = vinLink + encodeURIComponent(vin);
+      link.style.textDecoration = "none";
       link.appendChild(span);
       return link;
     }
