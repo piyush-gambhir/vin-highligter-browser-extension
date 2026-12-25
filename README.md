@@ -4,7 +4,7 @@ A browser extension that scans every page for 17-character Vehicle Identificatio
 
 ## What it does
 
-The content script (`entrypoints/vinHighlighter.content.ts`) walks the DOM, matches VINs with the regex `\b[A-HJ-NPR-Z0-9]{17}\b`, and replaces each match with a yellow-highlighted anchor that points at `https://console.spyne.ai/vin/add?vin=<VIN>`. New nodes are caught as the page mutates.
+The content script (`entrypoints/vinHighlighter.content.ts`) walks the DOM, matches VINs with the regex `\b[A-HJ-NPR-Z0-9]{17}\b`, and replaces each match with a yellow-highlighted anchor that points at the address you set, followed by the VIN. New nodes are caught as the page mutates.
 
 ## Quickstart
 
@@ -28,7 +28,13 @@ WXT writes the unpacked extension to `.output/`. Load it in `chrome://extensions
 
 ## Configuration
 
-Edit the link target in `entrypoints/vinHighlighter.content.ts` to point the highlighted VINs at a different URL.
+Copy `.env.example` to `.env` and set `WXT_VIN_LINK` to the start of the address each VIN should open. The VIN is added to the end. Then build again.
+
+```bash
+WXT_VIN_LINK=https://example.com/vin?vin=
+```
+
+Without it, VINs are highlighted but not linked.
 
 Manifest permissions (`wxt.config.ts`): `activeTab`, `scripting`. Manifest V3.
 
@@ -48,7 +54,7 @@ Frozen install, peer checks, typecheck, formatting, all 36 existing security
 regressions, Chrome/Firefox builds, and ZIP integrity checks pass. An isolated
 Chrome 156 profile verifies the actual content script's two VIN highlights and
 link targets, rejection of an invalid-letter VIN, popup interaction, and no page
-errors. It uses local fixtures and does not navigate to Spyne or use a personal
+errors. It uses local fixtures and does not open the linked site or use a personal
 browser profile. No new performance claim is made.
 
 The production dependency audit is clear. The development-only node-forge
