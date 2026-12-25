@@ -1,6 +1,6 @@
 {
   "name": "vin-highlighter-browser-extension",
-  "description": "Highlights VINs on webpages and links them to Acme.",
+  "description": "Highlights VINs on webpages and links them to a page you choose.",
   "private": true,
   "version": "1.0.1",
   "type": "module",
