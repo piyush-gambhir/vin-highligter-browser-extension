@@ -33,3 +33,19 @@ copy.addEventListener("click", async () => {
     status.textContent = "Copy";
   }, 2100);
 });
+
+const listing = document.querySelector("#listing");
+function highlight() {
+  const matches = listing.value.match(/\b[A-HJ-NPR-Z0-9]{17}\b/g) ?? [];
+  document.querySelector(".matches").replaceChildren(
+    ...matches.map((value) => {
+      const tag = document.createElement("strong");
+      tag.textContent = value;
+      return tag;
+    }),
+  );
+  document.querySelector(".surface output").textContent =
+    matches.length === 1 ? "1 match" : matches.length + " matches";
+}
+listing.addEventListener("input", highlight);
+highlight();
