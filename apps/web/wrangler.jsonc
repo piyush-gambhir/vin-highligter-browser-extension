@@ -1,0 +1,19 @@
+{
+  "name": "vin-highligter-browser-extension-web",
+  "compatibility_date": "2026-07-20",
+  "workers_dev": false,
+  "assets": {
+    "directory": ".output/cloudflare",
+    "html_handling": "force-trailing-slash",
+  },
+  "routes": [
+    {
+      "pattern": "projects.piyushgambhir.com/vin-highligter-browser-extension",
+      "zone_name": "piyushgambhir.com",
+    },
+    {
+      "pattern": "projects.piyushgambhir.com/vin-highligter-browser-extension/*",
+      "zone_name": "piyushgambhir.com",
+    },
+  ],
+}

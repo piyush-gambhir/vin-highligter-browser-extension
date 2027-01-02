@@ -18,7 +18,10 @@
     "compile": "node node_modules/typescript/bin/tsc --noEmit",
     "postinstall": "wxt prepare",
     "prepare": "husky",
-    "test:security": "node --test scripts/security/verify-node-forge-security.cjs"
+    "test:security": "node --test scripts/security/verify-node-forge-security.cjs",
+    "web:dev": "npm --prefix apps/web run dev",
+    "web:build": "node apps/web/build.mjs",
+    "web:check": "node --check apps/web/public/site.js && node apps/web/build.mjs"
   },
   "dependencies": {
     "prettier-plugin-tailwindcss": "^0.8.1",
