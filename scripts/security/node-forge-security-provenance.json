@@ -1,8 +1,8 @@
 {
-  "version": "1.4.4",
-  "npm_integrity": "sha512-T6VRRpF3+czIGcXW/LOeoD7Ej28d8CF1UMEAbJyJRUtYMvyXAgxUPW2kbUibumvV9LiUQAznJOFyeYclzSJMMg==",
-  "npm_git_head": "7437e75874da8b4cffaf19ab0345696b7b2b1f31",
-  "rsa_sha256": "7de298acd2ecc2124763430c9d139a2c4cdf9958b1402962f7455703e992cb63",
+  "version": "1.7.0",
+  "npm_integrity": "sha512-eE8X2Vwr9PRJiSjqY5fNwHJDOd5YWiCYv9x72Ur0NnK5NtqfMdgoKePqTZLgz59fOwdEzM/a/S9IK83AXN08XQ==",
+  "npm_git_head": "2dcf176fe5fa7dc58a067982ed2d4ae48b7ca478",
+  "rsa_sha256": "54a6c30d2f19216ce22cdcfb59e9abc87d7a0d3daaac69af5952e28f003e5350",
   "previous_backport": {
     "version": "1.4.0",
     "canonical_pr": 1160,
